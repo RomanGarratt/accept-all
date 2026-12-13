@@ -1,0 +1,13 @@
+{
+  "name": "accept-all",
+  "private": true,
+  "type": "module",
+  "description": "ACCEPT ALL, a short browser game drawn as live ASCII. No dependencies.",
+  "scripts": {
+    "plates": "python3 scripts/make_placeholders.py && node scripts/build.mjs",
+    "build": "node scripts/build.mjs",
+    "test": "node --test tests/story.test.mjs",
+    "play": "python3 tests/play.py",
+    "serve": "python3 -m http.server 8000"
+  }
+}

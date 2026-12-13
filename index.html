@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <title>ACCEPT ALL: a short game about coming back</title>
+  <meta name="description" content="A five minute story game drawn live as text. Suggestions accept themselves if you wait. Read before you accept.">
+  <meta name="theme-color" content="#0a0d0b">
+  <meta name="color-scheme" content="dark">
+  <link rel="preload" href="public/fonts/martian-mono-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="icon" href="public/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="src/game.css">
+  <script type="module" src="src/main.js"></script>
+</head>
+<body>
+  <!-- The picture: every frame is drawn as characters. Decorative, so hidden from screen readers. -->
+  <canvas class="plate" aria-hidden="true"></canvas>
+
+  <div class="app">
+    <header class="bar">
+      <p class="bar-title" translate="no">ACCEPT ALL</p>
+      <p class="meter js-only" id="meter" aria-live="off"><span class="meter-text">signal [####......] 35</span></p>
+      <div class="bar-controls js-only">
+        <button type="button" class="ctl" id="motion" aria-pressed="false">skip the motion</button>
+        <button type="button" class="ctl" id="restart">restart</button>
+      </div>
+    </header>
+
+    <main class="panel" id="panel">
+      <section class="intro" id="intro">
+        <h1 class="intro-title" translate="no">ACCEPT ALL</h1>
+        <p class="intro-sub">A short game about coming back.</p>
+        <p class="intro-premise nojs-only">Everyone wired a tool called the Tether into their heads to work faster. You went further than most. Suggestions here accept themselves if you wait. The game is about reading before you accept.</p>
+        <noscript><p class="intro-nojs">This game is drawn live in your browser and needs JavaScript to play. It takes about six minutes.</p></noscript>
+      </section>
+
+      <div class="log" id="log" role="log" aria-live="polite" aria-relevant="additions" aria-label="Story so far" tabindex="-1"></div>
+
+      <div class="controls js-only" id="controls">
+        <div class="autotype" id="autotype" aria-hidden="true" hidden></div>
+        <form class="line" id="line" hidden autocomplete="off">
+          <label class="line-label" for="line-input" id="line-label">your words</label>
+          <div class="line-field">
+            <span class="line-caret" aria-hidden="true">&gt;</span>
+            <div class="line-stack">
+              <span class="line-ghost" id="line-ghost" aria-hidden="true"><span class="line-mirror" id="line-mirror"></span><span class="line-rest" id="line-rest"></span></span>
+              <input class="line-input" id="line-input" type="text" enterkeyhint="send" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="60" aria-describedby="line-help">
+            </div>
+            <button type="submit" class="line-send">enter</button>
+          </div>
+          <p class="line-help" id="line-help"></p>
+        </form>
+        <button type="button" class="ghost" id="ghost" hidden>
+          <span class="ghost-key" aria-hidden="true">tab</span>
+          <span class="ghost-label" id="ghost-label"></span>
+          <span class="ghost-timer" aria-hidden="true"><span class="ghost-timer-fill" id="ghost-fill"></span></span>
+        </button>
+        <ol class="options" id="options"></ol>
+        <p class="keys" id="keys"></p>
+      </div>
+    </main>
+  </div>
+</body>
+</html>
