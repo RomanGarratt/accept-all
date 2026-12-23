@@ -1,6 +1,6 @@
 """Plays ACCEPT ALL end to end in headless Chrome and checks what a visitor would hit.
 
-Runs (each saves a screenshot at every scene to /home/claude/shots/game-<run>-NN-<scene>.png):
+Runs (each saves a screenshot at every scene to shots/game-<run>-NN-<scene>.png):
   desktop-a   1440x900, mouse and typing, ending A (BACK), with the typed name checked in the ending
   desktop-b   1440x900, the ghost accepted until ending B (COMPLETED); the first accept is the timer itself
   phone-a     390x844 with touch, ending A by tapping plus one typed name
@@ -9,7 +9,7 @@ Runs (each saves a screenshot at every scene to /home/claude/shots/game-<run>-NN
   reduced     reduced motion emulated: the ghost never takes itself and the plate does not move
   perf        1440x900, CPU throttled 4x, the finest grid: prints the measured draw time and what the guard did
 
-Every run serves the folder under a subpath (/x/y/) with the exhibit's content security policy as a real response
+Every run serves the folder under a subpath (/x/y/) with a strict content security policy as a real response
 header, and asserts: no console errors, no failed requests, no CSP violations, no horizontal overflow.
 Usage: python3 tests/play.py [run names...]   (default: all)
 """
@@ -25,7 +25,7 @@ import time
 from playwright.sync_api import sync_playwright
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
-SHOTS = "/home/claude/shots"
+SHOTS = os.path.join(ROOT, "shots")
 PREFIX = "/x/y/"
 CSP = ("default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; media-src 'self'; "
        "font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'")
@@ -34,7 +34,7 @@ TYPES = {".js": "text/javascript", ".mjs": "text/javascript", ".css": "text/css"
 
 
 class Handler(http.server.BaseHTTPRequestHandler):
-    """Serves rcg-game/ under PREFIX only, with the CSP header on every response."""
+    """Serves the game under PREFIX only, with the CSP header on every response."""
 
     def log_message(self, *a):
         pass
@@ -406,7 +406,7 @@ def main():
     url = serve()
     print(f"serving {ROOT} at {url} with CSP headers")
     with sync_playwright() as pw:
-        browser = pw.chromium.launch(executable_path="/usr/bin/google-chrome", args=["--no-sandbox"])
+        browser = pw.chromium.launch(executable_path=os.environ.get("CHROME"), args=["--no-sandbox"])
         if len(sys.argv) == 1 or "title" in sys.argv:
             title_fit(browser, url)
         for n in names:
