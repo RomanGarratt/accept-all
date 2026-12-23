@@ -8,7 +8,7 @@ Each plate is a few simple shapes (silhouettes, a horizon, light shafts) drawn w
 blur, animated by small changes over one loop. Output names follow the contract:
     public/plates/<id>.sheet<C>x<R>.n<N>.fps<F>.placeholder.webp
 
-Run from rcg-game/:  python3 scripts/make_placeholders.py
+Run from the repository root:  python3 scripts/make_placeholders.py
 """
 import math
 import os

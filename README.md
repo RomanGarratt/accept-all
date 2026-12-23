@@ -2,6 +2,8 @@
 
 A short game about coming back. Five to seven minutes, two endings, drawn entirely as live ASCII in the browser.
 
+![The opening scene: story text and choices on the left, a figure at a desk drawn in green characters on the right](docs/opening.webp)
+
 Everyone wired the Tether into their heads to work faster. You went further than most. Every beat offers a
 suggestion (the ghost) that takes itself if you wait. Taking suggestions lowers your **signal**; choosing or typing
 for yourself raises it. Signal is the picture's resolution: drift and the world turns to big cold blocks, come back
@@ -15,11 +17,12 @@ The game is not against tools. The line it lands on is: stay the author, read be
 No build, no dependencies at run time. Serve the folder and open it:
 
 ```sh
-cd rcg-game
+git clone https://github.com/RomanGarratt/accept-all.git
+cd accept-all
 python3 -m http.server 8000      # then open http://localhost:8000/
 ```
 
-It works from any subpath (every URL is relative), so it can be copied into the exhibit at `/play/` unchanged.
+It works from any subpath (every URL is relative), so it can be copied into a folder of a larger site unchanged.
 
 ## Controls
 
@@ -106,14 +109,25 @@ placeholder. Regenerate the placeholders with `python3 scripts/make_placeholders
 
 ```sh
 node --test tests/story.test.mjs     # the script and the engine, about a second
-python3 tests/play.py                # all browser runs, about two minutes; screenshots in /home/claude/shots/game-*.png
+pip install playwright && playwright install chromium
+python3 tests/play.py                # all browser runs, about two minutes; screenshots in shots/
 python3 tests/play.py desktop-a perf # or any subset: title desktop-a desktop-b phone-a phone-b keyboard reduced perf landscape
 ```
 
-`play.py` serves the folder under `/x/y/` with the exhibit's content security policy as a real response header and
+`play.py` serves the folder under `/x/y/` with a strict content security policy as a real response header and
 fails on any console error, failed request, CSP violation or horizontal overflow.
 
 ## What it does not do
 
 No analytics, no storage, no network calls after load, no external hosts, no `fetch`. State lives in memory; a
 reload starts again.
+
+## How this was built
+
+Roman Garratt directed this game: the premise, the line it lands on, and the calls on look and writing. AI coding
+agents wrote much of the code, the script and the tests under his direction. The pictures were made as described in
+the asset pipeline above.
+
+## License
+
+MIT, see `LICENSE`. Martian Mono is under the SIL Open Font License 1.1.

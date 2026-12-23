@@ -1,9 +1,9 @@
 # Blender blockouts for ACCEPT ALL. Grey primitives, strong light, one camera per scene.
-# Run: /home/claude/venvs/bpy/bin/python blockout.py <scene|all> [samples]
+# Run: python blockout.py <scene|all> [samples]
 import bpy, sys, math
 from mathutils import Vector
 
-OUT = "/home/claude/art/blockout"
+OUT = "blockout"
 W, H = 1280, 720
 
 
